@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Dearest Papa! 🐼</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* --- Panda Color Palette --- */
+:root {
+--panda-black: #2c3e50;
+--panda-white: #ffffff;
+--bamboo-green: #38761d;
+--soft-cream: #f4f6f7;
+--butter-yellow: #fdd835;
+--shadow-light: rgba(0, 0, 0, 0.05);
+--romantic-red: #e74c3c;
+}
+body {
+font-family: 'Quicksand', sans-serif;
+background-color: var(--soft-cream);
+color: var(--panda-black);
+text-align: center;
+padding: 20px;
+margin: 0;
+line-height: 1.6;
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+background-color: var(--panda-white);
+padding: 30px;
+border-radius: 25px;
+box-shadow: 0 8px 25px var(--shadow-light);
+}
+h1 {
+font-family: 'Parisienne', cursive;
+color: var(--romantic-red);
+font-size: 4.5em;
+margin-bottom: 5px;
+opacity: 0;
+animation: fadeIn 2s ease-out 0.5s forwards;
+}
+@keyframes fadeIn {
+to { opacity: 1; }
+}
+h2 {
+font-family: 'Quicksand', sans-serif;
+color: var(--panda-black);
+font-size: 1.8em;
+margin-top: 0;
+border-bottom: 3px solid var(--bamboo-green);
+padding-bottom: 10px;
+display: inline-block;
+}
+p {
+font-size: 1.1em;
+margin-bottom: 25px;
+}
+#countdown {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin: 30px 0;
+padding: 20px;
+background-color: var(--soft-cream);
+border-radius: 15px;
+box-shadow: inset 0 2px 5px var(--shadow-light);
+}
+.countdown-item {
+color: var(--panda-black);
+font-weight: 600;
+}
+.countdown-item span {
+display: block;
+font-size: 2.8em;
+color: var(--romantic-red);
+font-weight: 700;
+}
+.clicker-section {
+margin: 30px 0;
+padding: 25px;
+background-color: var(--soft-cream);
+border-radius: 15px;
+box-shadow: 0 4px 10px var(--shadow-light);
+}
+#butter-button {
+background-color: var(--butter-yellow);
+color: var(--panda-black);
+border: 5px solid white;
+padding: 20px 40px;
+font-size: 1.8em;
+font-weight: bold;
+border-radius: 15px;
+cursor: pointer;
+box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+transition: background-color 0.1s, transform 0.1s;
+display: block;
+width: 80%;
+max-width: 300px;
+margin-left: auto;
+margin-right: auto;
+}
+#butter-button:hover {
+background-color: #ffc107;
+transform: translateY(-2px);
+}
+#heart-tally {
+font-size: 3em;
+font-weight: 700;
+color: var(--romantic-red);
+margin-top: 10px;
+}
+.photo-gallery {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+margin: 30px 0;
+gap: 20px;
+}
+.photo-clue-wrapper {
+position: relative;
+width: 100%;
+max-width: 200px;
+height: 200px;
+margin: 10px;
+cursor: pointer;
+}
+.photo-clue-wrapper img {
+width: 100%;
+height: 100%;
+border: 5px solid var(--bamboo-green);
+border-radius: 50%;
+transition: transform 0.3s ease-in-out, border-color 0.3s;
+object-fit: cover;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.photo-clue-wrapper img:hover {
+transform: scale(1.05);
+border-color: var(--romantic-red);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.clue-letter {
+position: absolute;
+bottom: -5px;
+left: 50%;
+transform: translateX(-50%);
+background-color: var(--romantic-red);
+color: var(--panda-white);
+font-size: 1.5em;
+font-weight: bold;
+padding: 5px 12px;
+border-radius: 50%;
+display: none;
+z-index: 2;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+#collected-clues {
+font-size: 2em;
+font-weight: 700;
+color: var(--romantic-red);
+margin-top: 20px;
+min-height: 1.5em;
+}
+.secret-locker {
+margin: 40px 0;
+padding: 30px;
+background-color: var(--soft-cream);
+border-radius: 20px;
+box-shadow: 0 4px 15px var(--shadow-light);
+display: none;
+}
+.secret-locker input[type="text"] {
+padding: 15px;
+font-size: 1.4em;
+border: 3px solid var(--bamboo-green);
+border-radius: 10px;
+text-align: center;
+outline: none;
+width: 70%;
+max-width: 300px;
+margin-right: 10px;
+}
+.secret-locker button {
+background-color: var(--bamboo-green);
+color: var(--panda-white);
+border: none;
+padding: 15px 25px;
+font-size: 1.2em;
+border-radius: 10px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+.secret-locker button:hover {
+background-color: #2e6618;
+}
+#locker-message {
+margin-top: 15px;
+font-weight: bold;
+color: var(--romantic-red);
+min-height: 1.5em;
+}
+#personalized-reveal {
+margin-top: 50px;
+padding: 30px;
+background-color: var(--panda-white);
+border-radius: 25px;
+box-shadow: 0 8px 25px var(--shadow-light);
+display: none;
+}
+#personalized-image {
+max-width: 100%;
+border-radius: 15px;
+border: 5px solid var(--romantic-red);
+margin-bottom: 20px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+#secret-message {
+font-family: 'Parisienne', cursive;
+font-size: 2.5em;
+color: var(--romantic-red);
+margin: 20px 0;
+font-weight: bold;
+line-height: 1.2;
+}
+.interactive-section {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 25px;
+margin-top: 30px;
+padding: 20px;
+border: 1px dashed var(--bamboo-green);
+border-radius: 15px;
+}
+audio {
+width: 90%;
+max-width: 400px;
+border-radius: 50px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Happy Birthday, My Sweetest Panda Papa!</h1>
+<h2>You are the cuddliest, most beautiful love of my life.</h2>
+<p>You bring peace, joy, and a whole lot of cuteness into my world. I love you more than bamboo!</p>
+<h3>The Panda Party Starts In...</h3>
+<div id="countdown">
+<div class="countdown-item"><span id="days">00</span>Days</div>
+<div class="countdown-item"><span id="hours">00</span>Hours</div>
+<div class="countdown-item"><span id="minutes">00</span>Minutes</div>
+<div class="countdown-item"><span id="seconds">00</span>Seconds</div>
+</div>
+<div class="clicker-section">
+<h3>Our Growing Love Tally</h3>
+<p>Every click adds a **heart** to our growing love count. Click the butter button to show your love!</p>
+<button id="butter-button">Click the Butter! 🧈</button>
+<div id="heart-tally">0 ❤️</div>
+</div>
+<div class="interactive-section">
+<h3>Our Special Song</h3>
+<audio controls loop>
+<source src="birthday_song.mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
+</div>
+<h3>Our Cute Memories & A Secret Quest!</h3>
+<p>Click on each photo to reveal a secret letter. Collect all of them for a special surprise!</p>
+<div class="photo-gallery">
+<div class="photo-clue-wrapper" data-clue="L">
+<img src="papa_1.jpg" alt="A photo of Papa 1">
+<span class="clue-letter" id="clue-1">L</span>
+</div>
+<div class="photo-clue-wrapper" data-clue="O">
+<img src="papa_2.jpg" alt="A photo of Papa 2">
+<span class="clue-letter" id="clue-2">O</span>
+</div>
+<div class="photo-clue-wrapper" data-clue="V">
+<img src="papa_3.jpg" alt="A photo of Papa 3">
+<span class="clue-letter" id="clue-3">V</span>
+</div>
+<div class="photo-clue-wrapper" data-clue="E">
+<img src="papa_4.jpg" alt="A photo of Papa 4">
+<span class="clue-letter" id="clue-4">E</span>
+</div>
+</div>
+<p id="collected-clues">Collected Letters: </p>
+<div class="secret-locker" id="secret-locker">
+<h3>The Secret Love Locker</h3>
+<p>You've found all the letters! Now, combine them to form the secret word and unlock your special message.</p>
+<input type="text" id="secret-word-input" placeholder="Type the secret word here">
+<button id="unlock-button">Unlock</button>
+<p id="locker-message"></p>
+</div>
+<div id="personalized-reveal">
+<h3>A Special Gift for My Papa!</h3>
+<img src="personalized_photo.jpg" alt="Personalized Photo" id="personalized-image">
+<p id="secret-message">"My Dearest Papa, every letter you collected spells out the greatest truth of my life: L-O-V-E! This photo, and every word here, is a small token of the immense love I have for you. You are my everything. Happy Birthday, my sweet panda!"</p>
+</div>
+<div class="footer">Always and Forever Yours.</div>
+</div>
+<script>
+// --- 1. COUNTDOWN TIMER LOGIC ---
+const birthdayDate = new Date("November 26, 2025 00:00:00").getTime();
+const x = setInterval(function() {
+const now = new Date().getTime();
+const distance = birthdayDate - now;
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+if (document.getElementById("days")) {
+document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+}
+if (distance < 0) {
+clearInterval(x);
+if (document.getElementById("countdown")) {
+document.getElementById("countdown").innerHTML = "<span>IT'S HER BIRTHDAY!</span>";
+}
+}
+}, 1000);
+
+// --- 2. BUTTER CLICKER LOGIC (PERSISTENT COUNT) ---
+const butterButton = document.getElementById('butter-button');
+const heartTally = document.getElementById('heart-tally');
+const localStorageKey = 'papa_heart_count';
+let heartCount = localStorage.getItem(localStorageKey) ? parseInt(localStorage.getItem(localStorageKey)) : 0;
+
+function updateHeartTally() {
+heartTally.innerHTML = heartCount.toLocaleString() + ' ❤️';
+}
+updateHeartTally();
+
+butterButton.addEventListener('click', function() {
+heartCount++;
+localStorage.setItem(localStorageKey, heartCount);
+updateHeartTally();
+});
+
+// --- 3. PHOTO CLUE & SECRET LOCKER LOGIC (PERSISTENT QUEST) ---
+const secretWord = "LOVE";
+const photoClueWrappers = document.querySelectorAll('.photo-clue-wrapper');
+const collectedCluesDisplay = document.getElementById('collected-clues');
+const secretLockerDiv = document.getElementById('secret-locker');
+const secretWordInput = document.getElementById('secret-word-input');
+const unlockButton = document.getElementById('unlock-button');
+const lockerMessage = document.getElementById('locker-message');
+const personalizedReveal = document.getElementById('personalized-reveal');
+let foundClues = [];
+
+const storedClues = localStorage.getItem('papa_found_clues');
+if (storedClues) {
+foundClues = JSON.parse(storedClues);
+photoClueWrappers.forEach(wrapper => {
+const clueLetter = wrapper.dataset.clue;
+if (foundClues.includes(clueLetter)) {
+wrapper.querySelector('.clue-letter').style.display = 'block';
+wrapper.querySelector('img').style.borderColor = 'var(--romantic-red)';
+}
+});
+updateCollectedCluesDisplay();
+if (foundClues.length === secretWord.length) {
+secretLockerDiv.style.display = 'block';
+}
+}
+
+if (localStorage.getItem('papa_secret_unlocked') === 'true') {
+personalizedReveal.style.display = 'block';
+secretLockerDiv.style.display = 'none';
+}
+
+photoClueWrappers.forEach(wrapper => {
+wrapper.addEventListener('click', function() {
+if (localStorage.getItem('papa_secret_unlocked') === 'true') return;
+const clue = this.dataset.clue;
+const clueDisplay = this.querySelector('.clue-letter');
+if (!foundClues.includes(clue)) {
+foundClues.push(clue);
+clueDisplay.style.display = 'block';
+this.querySelector('img').style.borderColor = 'var(--romantic-red)';
+localStorage.setItem('papa_found_clues', JSON.stringify(foundClues));
+updateCollectedCluesDisplay();
+}
+if (foundClues.length === secretWord.length) {
+secretLockerDiv.style.display = 'block';
+secretLockerDiv.scrollIntoView({ behavior: 'smooth' });
+}
+});
+});
+
+function updateCollectedCluesDisplay() {
+collectedCluesDisplay.textContent = 'Collected Letters: ' + foundClues.join(' ');
+}
+
+unlockButton.addEventListener('click', function() {
+const enteredWord = secretWordInput.value.toUpperCase();
+if (enteredWord === secretWord) {
+lockerMessage.textContent = "Access Granted! ❤️";
+lockerMessage.style.color = 'var(--bamboo-green)';
+setTimeout(() => {
+personalizedReveal.style.display = 'block';
+secretLockerDiv.style.display = 'none';
+localStorage.setItem('papa_secret_unlocked', 'true');
+personalizedReveal.scrollIntoView({ behavior: 'smooth' });
+}, 1000);
+} else {
+lockerMessage.textContent = "Incorrect word. Keep trying, my love!";
+lockerMessage.style.color = 'var(--romantic-red)';
+}
+});
+</script>
+</body>
+</html>
